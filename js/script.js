@@ -1,4 +1,10 @@
 document.addEventListener('DOMContentLoaded', function () {
+  // Hide the holiday banner once its expiry date has passed
+  var promo = document.querySelector('.promo-banner[data-expires]');
+  if (promo && new Date() >= new Date(promo.getAttribute('data-expires') + 'T00:00:00')) {
+    promo.hidden = true;
+  }
+
   var toggle = document.querySelector('.nav-toggle');
   var navWrap = document.querySelector('.nav-wrap');
 
